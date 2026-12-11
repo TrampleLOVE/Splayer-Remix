@@ -6,18 +6,12 @@
 
 </div>
 
-> 更完整的介绍、注意事项与各版本说明见 [docs/INTRO.md](docs/INTRO.md)
-
 ## 文档
 
-| 文档 | 内容 |
-|---|---|
-| [使用教程](docs/USER_GUIDE.md) | 安装、上手、车机模式、桌面歌词、常见问题 |
-| [版本差异与选择](docs/VARIANTS.md) | 兼容版 / 完整版区别、发行版与格式选择、版本号规则 |
-| [项目结构](docs/PROJECT_STRUCTURE.md) | 每个文件夹的用途 |
-| [构建](docs/BUILD.md) | 环境依赖、开发、打包 deb/rpm/AppImage/Flatpak |
-| [发布](docs/RELEASE.md) | 发布到 GitHub、创建 Release、搭建 apt/rpm 源 |
-| [项目简介](docs/INTRO.md) | 项目定位与功能说明 |
+- [项目简介](docs/INTRO.md)：为什么做这个版本、和原版的区别
+- [使用教程](docs/USER_GUIDE.md)：安装、上手、车机模式、桌面歌词、常见问题
+- [版本与下载选择](docs/VARIANTS.md)：compat/full 的区别、按发行版选包
+- [上游文档](docs/index.md)：接口、Socket、串流、原生模块等原版文档
 
 ## 这是什么
 
