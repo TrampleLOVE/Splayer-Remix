@@ -1,0 +1,2898 @@
+@font-face {
+  font-family: "BankGothic";
+  src: url("../assets/fonts/bank-gothic-light-bt.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+// iDrive 模式：车机中控界面
+// 由 utils/performance.ts 在 html 上切换 perf-drive / drive-mpower / drive-sti 类
+// 两套材质：Mpower 为拟态金属，STI 为液态玻璃
+
+html.perf-drive body,
+html.perf-drive #app-layout {
+  background-color: #050608 !important;
+  background-image: none !important;
+  color: var(--drv-text) !important;
+  font-family: "Noto Sans", "DejaVu Sans", system-ui, sans-serif;
+}
+
+// ============ Mpower：拟态金属 ============
+html.drive-mpower {
+  --drv-bg: #08131f;
+  --drv-bg-image: linear-gradient(168deg, #0b1a2b 0%, #14314e 42%, #10263c 68%, #08131f 100%);
+  --drv-rail: #0d1c2c;
+  --drv-bar: #0b1a29;
+  --drv-panel: linear-gradient(180deg, rgba(36, 66, 98, 0.94), rgba(13, 29, 46, 0.96));
+  --drv-field: linear-gradient(180deg, #17324d, #0e2438);
+  --drv-line: rgba(150, 192, 232, 0.38);
+  --drv-accent: #1c69d4;
+  --drv-accent-gradient: linear-gradient(180deg, #3d8bfd, #1c69d4);
+  --drv-text: #e9f2fb;
+  --drv-dim: #8fa9c2;
+  --drv-radius: 12px;
+  --drv-radius-sm: 8px;
+  --drv-shadow:
+    0 14px 28px -18px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.55);
+}
+
+// ============ STI：液态玻璃 ============
+html.drive-sti {
+  --drv-bg: #0a0d12;
+  // WRX 竖屏：黑底 + 底部蓝色渐变 + 星云感
+  --drv-bg-image:
+    radial-gradient(120% 55% at 50% 104%, #0d4a86 0%, #07203a 42%, #04070c 100%),
+    radial-gradient(70% 40% at 50% 60%, rgba(30, 90, 160, 0.35), transparent 70%);
+  --drv-rail: rgba(255, 255, 255, 0.06);
+  --drv-bar: rgba(255, 255, 255, 0.08);
+  --drv-panel: rgba(255, 255, 255, 0.05);
+  --drv-field: rgba(255, 255, 255, 0.09);
+  --drv-line: rgba(255, 255, 255, 0.35);
+  --drv-accent: #e6f4ff;
+  --drv-accent-gradient: linear-gradient(135deg, #ffffff, rgba(150, 205, 255, 0.9));
+  --drv-text: #ffffff;
+  --drv-dim: rgba(255, 255, 255, 0.66);
+  --drv-radius: 24px;
+  --drv-radius-sm: 18px;
+  --drv-shadow:
+    0 24px 48px -24px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+// ---------- 通用：面板、按钮、输入 ----------
+html.perf-drive .n-card,
+html.perf-drive .n-modal,
+html.perf-drive .setting-type .set-item {
+  background: var(--drv-panel) !important;
+  border: 1px solid var(--drv-line) !important;
+  border-radius: var(--drv-radius) !important;
+  box-shadow: var(--drv-shadow) !important;
+  backdrop-filter: blur(24px) saturate(150%);
+}
+
+html.perf-drive .n-input,
+html.perf-drive .n-base-selection {
+  background: var(--drv-field) !important;
+  border: 1px solid var(--drv-line) !important;
+  border-radius: var(--drv-radius-sm) !important;
+  color: var(--drv-text) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+html.perf-drive .n-h1,
+html.perf-drive .n-h2,
+html.perf-drive .n-h3 {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--drv-dim) !important;
+  border: none !important;
+}
+
+html.perf-drive .n-button {
+  border: 1px solid var(--drv-line) !important;
+  border-radius: var(--drv-radius-sm) !important;
+  background: var(--drv-field) !important;
+  color: var(--drv-text) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 4px 10px -6px rgba(0, 0, 0, 0.8) !important;
+}
+
+html.perf-drive .n-button:hover {
+  border-color: var(--drv-accent) !important;
+  color: var(--drv-accent) !important;
+}
+
+html.perf-drive .n-button--primary-type {
+  background: var(--drv-accent-gradient) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+}
+
+html.perf-drive .n-tag {
+  border: 1px solid var(--drv-line) !important;
+  border-radius: var(--drv-radius-sm) !important;
+  background: transparent !important;
+  color: var(--drv-dim) !important;
+}
+
+html.perf-drive .n-menu-item-content {
+  border-radius: var(--drv-radius-sm) !important;
+}
+
+html.perf-drive .n-menu-item-content--selected {
+  background: var(--drv-accent-gradient) !important;
+  color: #ffffff !important;
+}
+
+html.perf-drive ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+html.perf-drive ::-webkit-scrollbar-thumb {
+  background-color: var(--drv-line);
+  border-radius: 8px;
+}
+
+// ---------- 车机模式下隐藏原布局的外框部分 ----------
+html.perf-drive .sider-all,
+html.perf-drive #main-sider,
+html.perf-drive .n-layout-header,
+html.perf-drive .nav,
+html.perf-drive .main-player {
+  display: none !important;
+}
+
+html.perf-drive #main {
+  position: fixed !important;
+  top: clamp(38px, 5vh, 56px) !important;
+  bottom: clamp(84px, 12vh, 116px) !important;
+  left: clamp(88px, 9vw, 124px) !important;
+  right: 0 !important;
+  height: auto !important;
+  padding: 0 !important;
+}
+
+html.perf-drive #main-content {
+  top: 0 !important;
+  bottom: 0 !important;
+}
+
+html.perf-drive #main .n-layout-scroll-container {
+  padding: 0 clamp(14px, 2vw, 28px);
+}
+
+// ---------- Mpower 材质细节：拉丝金属 + 铬边 ----------
+html.drive-mpower .drive-layout {
+  background-color: #05070a;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 3px),
+    radial-gradient(120% 80% at 50% 0%, #1a2b3d 0%, #05070a 70%);
+}
+
+html.drive-mpower .screen {
+  box-shadow:
+    inset 0 0 0 1px rgba(190, 214, 238, 0.35),
+    inset 0 2px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.6),
+    inset 0 0 90px 0 rgba(0, 0, 0, 0.55),
+    0 0 0 6px #0a0f16,
+    0 0 0 8px #2b3a4a,
+    0 0 0 9px #0a0f16,
+    0 30px 60px -30px #000;
+}
+
+html.drive-mpower .rail {
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 4px),
+    linear-gradient(90deg, #10202f, #0a1622 60%, #10202f);
+  border-right: 1px solid #2c3f52;
+  box-shadow:
+    inset 1px 0 0 rgba(255, 255, 255, 0.12),
+    inset -1px 0 0 rgba(0, 0, 0, 0.5);
+}
+
+html.drive-mpower .rail-item.router-link-active {
+  background-image: var(--drv-accent-gradient);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 4px 12px -6px #000;
+}
+
+html.drive-mpower .dock {
+  background-image: linear-gradient(180deg, #12283c, #0a1622);
+  border-top: 1px solid #2c3f52;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+html.drive-mpower .drive-home .hero,
+html.drive-mpower .drive-home .tile {
+  background-image: linear-gradient(180deg, rgba(40, 72, 104, 0.9), rgba(12, 27, 43, 0.95));
+  border: 1px solid rgba(150, 192, 232, 0.3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5),
+    0 10px 24px -16px #000;
+}
+
+// ---------- STI 材质细节：液态玻璃 ----------
+html.drive-sti .drive-layout {
+  background-color: #05070a;
+  background-image: radial-gradient(80% 60% at 50% 20%, #141a24, #05070a 75%);
+}
+
+html.drive-sti .screen {
+  border: 10px solid #05070a;
+  background-image:
+    radial-gradient(60% 40% at 20% 12%, rgba(255, 110, 70, 0.28), transparent 70%),
+    radial-gradient(55% 38% at 85% 8%, rgba(70, 130, 255, 0.32), transparent 70%),
+    radial-gradient(70% 45% at 50% 100%, rgba(0, 210, 200, 0.22), transparent 70%),
+    linear-gradient(180deg, #0d1420, #06080c);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 0 0 2px #1a1f27,
+    0 40px 80px -40px #000;
+  backdrop-filter: blur(28px) saturate(180%);
+}
+
+// 玻璃反光：一道斜向高光
+html.drive-sti .screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image: linear-gradient(
+    118deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.04) 22%,
+    transparent 42%,
+    transparent 100%
+  );
+  z-index: 3;
+}
+
+html.drive-sti .rail,
+html.drive-sti .dock,
+html.drive-sti .status {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+  border-color: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(26px) saturate(180%);
+}
+
+html.drive-sti .drive-home .hero,
+html.drive-sti .drive-home .tile {
+  background-image: none;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 14px;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+html.drive-sti .drive-home .tile:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+// STI：屏幕两侧的玻璃旋钮
+html.drive-sti .screen::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -34px;
+  width: 54px;
+  height: 54px;
+  margin-top: -27px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.55), transparent 42%),
+    radial-gradient(circle at 60% 75%, rgba(120, 190, 255, 0.25), transparent 60%),
+    linear-gradient(160deg, #1b2431, #080a0e 75%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.25),
+    0 4px 10px rgba(0, 0, 0, 0.7);
+  z-index: 4;
+}
+
+// ---------- 统一内容页：搜索 / 本地 / 收藏 / 下载 等 ----------
+html.perf-drive .router-view {
+  .title .keyword,
+  .n-h1,
+  .n-h2 {
+    font-size: clamp(20px, 2.4vw, 30px) !important;
+    letter-spacing: 1px;
+    color: var(--drv-text) !important;
+  }
+
+  .n-p,
+  .n-text {
+    color: var(--drv-text);
+  }
+}
+
+// 标签页：车机风格的分段控件
+html.perf-drive .n-tabs .n-tabs-nav {
+  padding: 4px;
+  border-radius: var(--drv-radius-sm);
+  background: var(--drv-field);
+  border: 1px solid var(--drv-line);
+}
+
+html.perf-drive .n-tabs .n-tabs-tab {
+  border-radius: calc(var(--drv-radius-sm) - 2px) !important;
+  padding: 8px 20px !important;
+  font-size: 14px !important;
+  letter-spacing: 0.5px;
+  color: var(--drv-dim) !important;
+}
+
+html.perf-drive .n-tabs .n-tabs-tab.n-tabs-tab--active {
+  background: var(--drv-accent-gradient) !important;
+  color: #ffffff !important;
+}
+
+html.perf-drive .n-tabs .n-tabs-rail {
+  background: transparent !important;
+}
+
+// 列表行：整块卡片化
+html.perf-drive .song-item,
+html.perf-drive .n-list-item,
+html.perf-drive .n-data-table-tr {
+  border-bottom: 1px solid var(--drv-line) !important;
+  border-radius: var(--drv-radius-sm);
+  transition: background-color 0.15s;
+}
+
+html.perf-drive .song-item:hover,
+html.perf-drive .n-list-item:hover,
+html.perf-drive .n-data-table-tr:hover {
+  background-color: var(--drv-field) !important;
+}
+
+// 搜索页
+html.perf-drive .search .title .keyword {
+  font-size: clamp(22px, 2.6vw, 32px) !important;
+  font-weight: 600;
+}
+
+html.perf-drive .search .n-input {
+  height: 46px;
+  font-size: 15px;
+}
+
+
+// ---------- 车机外壳材质：两套品牌语言 ----------
+html.drive-mpower .drive-chrome .status,
+html.drive-mpower .drive-chrome .rail,
+html.drive-mpower .drive-chrome .dock {
+  background-image: linear-gradient(180deg, #16304a, #0a1725);
+  border-color: #2f455c;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.55);
+}
+
+html.drive-mpower .drive-chrome .rail {
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 4px),
+    linear-gradient(90deg, #10202f, #0a1622 60%, #10202f);
+}
+
+html.drive-mpower .drive-chrome .dock {
+  border-top: 1px solid #2f455c;
+}
+
+html.drive-mpower .drive-chrome .status-search {
+  border-radius: 6px;
+}
+
+html.drive-mpower .drive-chrome .dock-icon {
+  border-radius: 6px;
+}
+
+html.drive-sti .drive-chrome .status,
+html.drive-sti .drive-chrome .rail,
+html.drive-sti .drive-chrome .dock {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+  backdrop-filter: blur(26px) saturate(180%);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+html.drive-sti .drive-chrome .dock {
+  border-top: 1px solid rgba(179, 50, 42, 0.85);
+}
+
+html.drive-sti .drive-chrome .status-search {
+  border-radius: 20px;
+}
+
+html.drive-sti .drive-chrome .rail-item.router-link-active {
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(150, 205, 255, 0.8));
+  color: #0b1220;
+}
+
+// ---------- 车机内容页：大列表 ----------
+html.perf-drive .song-list {
+  .song-card,
+  .list-header {
+    font-size: 14px;
+  }
+
+  .song-card {
+    border-radius: var(--drv-radius-sm);
+  }
+
+  .song-card:hover {
+    background-color: var(--drv-field) !important;
+  }
+
+  .song-card .title,
+  .song-card .name {
+    font-size: 15px;
+  }
+
+  .song-card .artist {
+    font-size: 13px;
+    color: var(--drv-dim);
+  }
+}
+
+html.perf-drive .n-empty {
+  color: var(--drv-dim);
+}
+
+// ---------- 车机全屏：去掉应用自身边距 ----------
+html.drive-fullscreen #app-layout {
+  border-radius: 0 !important;
+}
+
+html.drive-fullscreen .drive-chrome {
+  border-radius: 0 !important;
+}
+
+html.drive-fullscreen .n-layout-scroll-container {
+  padding: 0 !important;
+}
+
+// ---------- 车机大列表 ----------
+html.perf-drive .drive-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px 0 12px;
+}
+
+html.perf-drive .drive-list__head,
+html.perf-drive .drive-row {
+  display: grid;
+  grid-template-columns: 36px 58px minmax(0, 1fr) minmax(0, 0.8fr) 64px 44px;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 14px;
+}
+
+html.perf-drive .drive-list__head {
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--drv-dim);
+  border-bottom: 1px solid var(--drv-line);
+}
+
+html.perf-drive .drive-row {
+  border-radius: var(--drv-radius-sm);
+  background: var(--drv-panel);
+  border: 1px solid var(--drv-line);
+  cursor: default;
+  transition: background-color 0.15s;
+
+  &:hover {
+    background-color: var(--drv-field);
+  }
+
+  .cover img {
+    width: 58px;
+    height: 58px;
+    object-fit: cover;
+    border-radius: calc(var(--drv-radius-sm) - 2px);
+    display: block;
+  }
+
+  .meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+
+    .name {
+      font-size: 16px;
+      color: var(--drv-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .artist {
+      font-size: 12px;
+      color: var(--drv-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  .col-idx {
+    color: var(--drv-dim);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .album {
+    font-size: 13px;
+    color: var(--drv-dim);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .time {
+    font-size: 13px;
+    color: var(--drv-dim);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  .play-btn {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--drv-line);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--drv-text);
+    cursor: pointer;
+
+    &:hover {
+      background-image: var(--drv-accent-gradient);
+      border-color: transparent;
+      color: #ffffff;
+    }
+  }
+}
+
+html.perf-drive .drive-empty {
+  padding: 40px 0;
+  color: var(--drv-dim);
+}
+
+// iDrive：金属感列表行
+html.drive-mpower .drive-row {
+  background-image: linear-gradient(180deg, rgba(30, 56, 84, 0.9), rgba(12, 26, 42, 0.95));
+  border-color: rgba(150, 192, 232, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+}
+
+// WRX：玻璃列表行
+html.drive-sti .drive-row {
+  background-image: none;
+  background-color: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: none;
+}
+
+// 车机模式下隐藏网页式大标题，让内容更像车机界面
+html.perf-drive .local > .title,
+html.perf-drive .search > .title,
+html.perf-drive .discover > .title,
+html.perf-drive .like > .title,
+html.perf-drive .download > .title {
+  display: none !important;
+}
+
+// 车机内容区顶部留白收紧
+html.perf-drive .router-view {
+  padding-top: 4px;
+}
+
+// iDrive 磁贴：更大的图标区域
+html.drive-mpower .drive-home .tile-icon--line {
+  width: clamp(56px, 7vh, 76px);
+  height: clamp(56px, 7vh, 76px);
+  border-radius: 14px;
+  border-color: rgba(190, 220, 255, 0.4);
+  background-image: linear-gradient(180deg, rgba(60, 110, 160, 0.35), rgba(20, 45, 70, 0.35));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+// WRX 磁贴：更大的彩色图标
+html.drive-sti .drive-home .tile-icon {
+  width: clamp(52px, 6.5vh, 66px);
+  height: clamp(52px, 6.5vh, 66px);
+  border-radius: 18px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 6px 14px -8px rgba(0, 0, 0, 0.8);
+}
+
+
+// ---------- WRX：内容区直接内缩到外壳之间 ----------
+html.drive-sti {
+  --sti-col: min(calc((100dvh - 16px) * 0.62), 720px);
+}
+
+html.drive-sti #main {
+  position: fixed !important;
+  top: 112px !important;
+  bottom: 166px !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: auto !important;
+  padding: 0 !important;
+}
+
+html.drive-sti.drive-narrow #main {
+  left: calc((100vw - var(--sti-col)) / 2) !important;
+  right: calc((100vw - var(--sti-col)) / 2) !important;
+}
+
+html.drive-sti #main-content {
+  top: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  background-color: transparent;
+}
+
+// WRX 内容背景：黑底 + 星点 + 底部蓝光
+html.drive-sti body,
+html.drive-sti #app-layout {
+  --remix-stars: radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.75) 50%, transparent 51%),
+    radial-gradient(1px 1px at 32% 8%, rgba(255, 255, 255, 0.55) 50%, transparent 51%),
+    radial-gradient(1px 1px at 56% 14%, rgba(255, 255, 255, 0.65) 50%, transparent 51%),
+    radial-gradient(1px 1px at 78% 6%, rgba(255, 255, 255, 0.45) 50%, transparent 51%),
+    radial-gradient(1px 1px at 88% 22%, rgba(255, 255, 255, 0.6) 50%, transparent 51%),
+    radial-gradient(120% 55% at 50% 108%, #0d4a86 0%, #07203a 42%, #04070c 100%);
+  background-color: var(--remix-drive-color, #04070c) !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-image: var(--remix-drive-wide-bg, none), var(--remix-stars) !important;
+  background-size: var(--remix-drive-wide-size, cover), cover !important;
+  background-repeat: var(--remix-drive-wide-repeat, no-repeat), no-repeat !important;
+}
+
+// 窄屏壁纸：只铺中间窄屏主体部分
+html.drive-sti.drive-narrow #app-layout::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--sti-col, 480px);
+  z-index: 0;
+  pointer-events: none;
+  background-image: var(--remix-drive-bg, none);
+  background-size: var(--remix-drive-size, cover);
+  background-repeat: var(--remix-drive-repeat, no-repeat);
+  background-position: center;
+}
+
+
+html.drive-sti #main {
+  background-color: transparent !important;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.75) 50%, transparent 51%),
+    radial-gradient(1px 1px at 32% 8%, rgba(255, 255, 255, 0.55) 50%, transparent 51%),
+    radial-gradient(1px 1px at 56% 14%, rgba(255, 255, 255, 0.65) 50%, transparent 51%),
+    radial-gradient(1px 1px at 78% 6%, rgba(255, 255, 255, 0.45) 50%, transparent 51%),
+    radial-gradient(1px 1px at 88% 22%, rgba(255, 255, 255, 0.6) 50%, transparent 51%),
+    radial-gradient(1px 1px at 22% 34%, rgba(255, 255, 255, 0.35) 50%, transparent 51%),
+    radial-gradient(1px 1px at 66% 30%, rgba(255, 255, 255, 0.45) 50%, transparent 51%),
+    radial-gradient(120% 55% at 50% 108%, #0d4a86 0%, #07203a 42%, #04070c 100%) !important;
+  background-attachment: fixed;
+}
+
+
+// WRX：内容区可滚动，避免被裁切
+html.drive-sti #main-content .n-layout-scroll-container,
+html.drive-sti #main-content .n-scrollbar-container {
+  overflow: auto !important;
+  height: 100% !important;
+}
+
+html.drive-sti .router-view {
+  overflow: visible !important;
+}
+
+
+// WRX 底部条更紧凑
+html.drive-sti .wrx-bottom {
+  height: 148px;
+}
+
+html.drive-sti .wrx-climate {
+  padding: 6px 8px 8px;
+}
+
+html.drive-sti .wrx-climate .temp-val {
+  font-size: 18px;
+}
+
+// 窄屏下标签页横向滚动，避免撑破
+html.drive-sti.drive-narrow .n-tabs .n-tabs-nav {
+  overflow-x: auto;
+}
+
+html.drive-sti.drive-narrow .n-tabs .n-tabs-tab {
+  padding: 6px 10px !important;
+  font-size: 12px !important;
+}
+
+
+// WRX：去掉应用自带的深色面板，让星点背景透出来
+html.drive-sti #main,
+html.drive-sti #main-layout,
+html.drive-sti #main-content,
+html.drive-sti #main-content .n-layout-scroll-container {
+  background-color: transparent !important;
+  background-image: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+// WRX 窄屏：本地/搜索结果页工具栏换行，避免与播放条/列表重叠
+html.drive-sti.drive-narrow .local .menu,
+html.drive-sti.drive-narrow .search .menu {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+html.drive-sti.drive-narrow .local .menu .left,
+html.drive-sti.drive-narrow .search .menu .left {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+html.drive-sti.drive-narrow .local .menu .tabs,
+html.drive-sti.drive-narrow .search .menu .tabs {
+  width: 100%;
+}
+
+// 窄屏隐藏本地页自身的搜索框（顶栏已有搜索）
+html.drive-sti.drive-narrow .local .menu .search {
+  display: none !important;
+}
+
+// ---------- WRX 子菜单：简约化（平面、细边、无高光） ----------
+html.drive-sti .n-modal,
+html.drive-sti .n-card {
+  background-color: #0f1216 !important;
+  border: 1px solid #2a2f35 !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+
+html.drive-sti .n-modal .n-card,
+html.drive-sti .n-card .n-card {
+  background-color: #12161b !important;
+  border: 1px solid #242a30 !important;
+  box-shadow: none !important;
+}
+
+html.drive-sti .setting-type .set-item {
+  background-color: #101419 !important;
+  border: 1px solid #22272d !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+
+html.drive-sti .n-input,
+html.drive-sti .n-base-selection {
+  background-color: #15191e !important;
+  border: 1px solid #2a2f35 !important;
+  border-radius: 3px !important;
+  box-shadow: none !important;
+}
+
+html.drive-sti .n-button {
+  border-radius: 3px !important;
+  box-shadow: none !important;
+}
+
+html.drive-sti .n-tag {
+  border-radius: 2px !important;
+}
+
+// 列表类面板用直角
+html.drive-sti .n-list,
+html.drive-sti .n-data-table,
+html.drive-sti .n-tabs-nav {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+// ---------- WRX 子页面：蓝色渐变面板 + 简约分隔列表（参考实拍系统页） ----------
+html.drive-sti .local.router-view,
+html.drive-sti .search.router-view,
+html.drive-sti .discover.router-view,
+html.drive-sti .like.router-view,
+html.drive-sti .download.router-view {
+  background-image: linear-gradient(
+    180deg,
+    rgba(14, 48, 96, 0.92) 0%,
+    rgba(9, 30, 62, 0.94) 46%,
+    rgba(5, 16, 34, 0.96) 100%
+  );
+  border-radius: 6px;
+  padding: 8px 10px 12px;
+}
+
+// 列表行：去掉卡片感，改为细线分隔
+html.drive-sti.drive-narrow .drive-list {
+  gap: 0;
+}
+
+html.drive-sti.drive-narrow .drive-row {
+  background-image: none !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 0 !important;
+  padding: 8px 10px;
+}
+
+html.drive-sti.drive-narrow .drive-list__head {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.75);
+}
+
+// 子页按钮：简约白描边
+html.drive-sti .local .n-button,
+html.drive-sti .search .n-button {
+  background-color: transparent !important;
+  border: 1px solid rgba(255, 255, 255, 0.4) !important;
+  color: #ffffff !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+
+// 设置页开关：简约
+html.drive-sti .n-switch .n-switch__rail {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+
+// WRX 子页面：避免与底部条/工具栏重叠
+html.drive-sti .local.router-view,
+html.drive-sti .search.router-view,
+html.drive-sti .discover.router-view,
+html.drive-sti .like.router-view,
+html.drive-sti .download.router-view {
+  padding-bottom: 18px !important;
+  min-height: 100%;
+  background-attachment: fixed;
+  background-size: cover;
+}
+
+html.drive-sti .local .menu,
+html.drive-sti .search .menu {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background-color: transparent;
+}
+
+html.drive-sti .local .router-view,
+html.drive-sti .discover .router-view {
+  margin-top: 6px;
+}
+
+
+// 吸顶区域加底色，避免与列表内容视觉重叠
+html.drive-sti .local .menu,
+html.drive-sti .search .menu,
+html.drive-sti .list-detail .detail,
+html.drive-sti .list-detail .tabs {
+  background-color: rgba(6, 14, 28, 0.94) !important;
+  backdrop-filter: blur(6px);
+}
+
+html.drive-sti .list-detail .tabs {
+  flex-wrap: wrap;
+}
+
+
+// 歌单/专辑详情：头部改为文档流，列表向下排列，避免覆盖
+html.drive-sti .list-detail .detail {
+  position: relative !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding-bottom: 8px !important;
+}
+
+// 本地/搜索工具栏：完全不透明，盖住列表
+html.drive-sti .local .menu,
+html.drive-sti .search .menu {
+  position: relative !important;
+  z-index: 5;
+  background-color: #08152a !important;
+}
+
+html.drive-sti .local .menu .n-tabs,
+html.drive-sti .local .menu .n-tabs-nav,
+html.drive-sti .search .menu .n-tabs,
+html.drive-sti .search .menu .n-tabs-nav {
+  background-color: #08152a !important;
+}
+
+// 车机模式：本地-文件夹页面高度与滚动修正
+html.perf-drive .local-folders {
+  height: auto !important;
+  max-height: none !important;
+  min-height: 0;
+}
+
+html.perf-drive .local-folders :deep(.folder-list) {
+  height: auto;
+  max-height: 220px;
+}
+
+html.drive-sti.drive-narrow .local-folders {
+  flex-direction: column;
+  gap: 10px;
+}
+
+html.drive-sti.drive-narrow .local-folders :deep(.folder-list) {
+  width: 100% !important;
+  height: 180px;
+}
+
+html.drive-sti.drive-narrow .local-folders .song-list {
+  margin-left: 0;
+  width: 100%;
+}
+
+// 文件夹页在车机模式允许整页滚动
+html.perf-drive .local.router-view {
+  overflow-y: auto;
+}
+
+
+// 车机模式字体
+html.drive-sti body,
+html.drive-sti #app-layout {
+  font-family: var(--remix-drive-font, inherit);
+}
+
+// 文件夹页在车机窄屏下：上下排列、可滚动、右侧不被裁掉
+html.drive-sti.drive-narrow .local-folders {
+  display: flex !important;
+  flex-direction: column !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  gap: 10px;
+}
+
+html.drive-sti.drive-narrow .local-folders :deep(.folder-list) {
+  width: 100% !important;
+  height: 170px !important;
+  flex: none;
+}
+
+html.drive-sti.drive-narrow .local-folders :deep(.song-list) {
+  width: 100% !important;
+  margin-left: 0 !important;
+  flex: none;
+  overflow: visible !important;
+}
+
+html.drive-sti.drive-narrow .local.router-view,
+html.drive-sti.drive-narrow .local-folders {
+  overflow-y: auto !important;
+}
+
+/* ============================================================
+   Mpower（BMW NBT iDrive 风格）
+   ============================================================ */
+html.drive-mpower {
+  --mp-accent: #e8620c;
+  --mp-accent-glow: rgba(232, 98, 12, 0.4);
+  --mp-bg-top: #1a1512;
+  --mp-bg-bottom: #2a211c;
+  --mp-text: #ffffff;
+  --mp-sub: #a0a0a0;
+  --mp-dim: #5a5a5a;
+  --mp-line: rgba(255, 255, 255, 0.08);
+  --mp-panel: rgba(255, 255, 255, 0.04);
+
+  body,
+  #app-layout {
+    background-color: #1a1512 !important;
+    background-image: linear-gradient(180deg, #1a1512 0%, #2a211c 100%) !important;
+    background-attachment: fixed !important;
+  }
+
+  #main {
+    top: 48px !important;
+    bottom: 56px !important;
+    left: 0 !important;
+    right: 0 !important;
+  }
+}
+
+html.drive-mpower .drive-chrome.idrive {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  color: var(--mp-text);
+  font-family: "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+}
+
+/* 顶栏 */
+html.drive-mpower .mp-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  pointer-events: auto;
+  border-bottom: 1px solid var(--mp-line);
+  background: linear-gradient(180deg, rgba(26, 21, 18, 0.96), rgba(26, 21, 18, 0.4));
+
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__title {
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  &__center {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.5px;
+  }
+
+  &__right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+}
+
+html.drive-mpower .mp-back {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: none;
+  background: transparent;
+  color: var(--mp-text);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--mp-accent);
+  }
+}
+
+html.drive-mpower .mp-source {
+  font-size: 12px;
+  color: var(--mp-sub);
+  padding: 2px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+}
+
+html.drive-mpower .mp-signal {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+
+  i {
+    width: 3px;
+    background-color: var(--mp-sub);
+    border-radius: 1px;
+
+    &:nth-child(1) { height: 4px; }
+    &:nth-child(2) { height: 7px; }
+    &:nth-child(3) { height: 10px; }
+    &:nth-child(4) { height: 13px; }
+  }
+}
+
+/* 左侧圆形锚点 */
+html.drive-mpower .mp-anchor {
+  position: absolute;
+  left: 26px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--mp-sub);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: color 200ms ease-out;
+
+  .mp-anchor__ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    transition: border-color 200ms ease-out, box-shadow 200ms ease-out;
+  }
+
+  &:hover {
+    color: var(--mp-text);
+  }
+
+  &.active {
+    color: var(--mp-accent);
+
+    .mp-anchor__ring {
+      border-color: var(--mp-accent);
+      box-shadow: 0 0 0 4px rgba(232, 98, 12, 0.18), 0 0 16px var(--mp-accent-glow);
+    }
+  }
+}
+
+/* 底部迷你播放条 */
+html.drive-mpower .mp-mini {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 120px 0 108px;
+  pointer-events: auto;
+  background-color: rgba(0, 0, 0, 0.35);
+  border-top: 1px solid var(--mp-line);
+}
+
+html.drive-mpower .mp-mini__cover {
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  object-fit: cover;
+  flex: none;
+}
+
+html.drive-mpower .mp-mini__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+html.drive-mpower .mp-mini__title {
+  font-size: 13px;
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html.drive-mpower .mp-mini__artist {
+  font-size: 11px;
+  color: var(--mp-sub);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html.drive-mpower .mp-mini__controls {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: none;
+    background: transparent;
+    color: var(--mp-text);
+    cursor: pointer;
+
+    &:hover {
+      color: var(--mp-accent);
+    }
+  }
+
+  .flip {
+    transform: scaleX(-1);
+  }
+}
+
+html.drive-mpower .mp-mini__play {
+  color: var(--mp-accent) !important;
+}
+
+html.drive-mpower .mp-mini__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.1);
+
+  i {
+    display: block;
+    height: 100%;
+    background-color: var(--mp-accent);
+    transition: width 0.3s linear;
+  }
+}
+
+/* ============ 主菜单磁贴 ============ */
+html.drive-mpower .mp-home {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+html.drive-mpower .mp-tiles {
+  display: flex;
+  gap: 16px;
+  padding: 24px 20px 24px 110px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+html.drive-mpower .mp-tile {
+  position: relative;
+  flex: 0 0 auto;
+  width: calc((100vw - 160px) / 2.5);
+  min-width: 180px;
+  aspect-ratio: 16 / 10;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  border-radius: 8px;
+  border: 1px solid var(--mp-line);
+  background-color: rgba(255, 255, 255, 0.04);
+  color: var(--mp-text);
+  text-align: left;
+  cursor: pointer;
+  filter: brightness(0.6) saturate(0.7);
+  transition: transform 200ms ease-out, filter 200ms ease-out, box-shadow 200ms ease-out;
+
+  &.active {
+    filter: brightness(1) saturate(1);
+    transform: scale(1.06);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    z-index: 2;
+  }
+}
+
+html.drive-mpower .mp-tile__icon {
+  color: var(--mp-text);
+}
+
+html.drive-mpower .mp-tile.active .mp-tile__icon {
+  color: var(--mp-accent);
+}
+
+html.drive-mpower .mp-tile__cover {
+  width: 56px;
+  height: 56px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+html.drive-mpower .mp-tile__preview {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 0;
+}
+
+html.drive-mpower .mp-tile__label {
+  font-size: 12px;
+  color: var(--mp-sub);
+}
+
+html.drive-mpower .mp-tile.active .mp-tile__label {
+  color: var(--mp-accent);
+}
+
+html.drive-mpower .mp-tile__value {
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html.drive-mpower .mp-tile__sub {
+  font-size: 11px;
+  color: var(--mp-sub);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html.drive-mpower .mp-tile__progress {
+  height: 2px;
+  margin-top: 6px;
+  border-radius: 1px;
+  background-color: rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+
+  i {
+    display: block;
+    height: 100%;
+    background-color: var(--mp-accent);
+  }
+}
+
+html.drive-mpower .mp-tile__highlight {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  border-radius: 0 0 8px 8px;
+  background-color: var(--mp-accent);
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+
+html.drive-mpower .mp-tile.active .mp-tile__highlight {
+  opacity: 1;
+}
+
+/* ============ Mpower 播放页（三栏） ============ */
+html.drive-mpower .drive-np {
+  background: linear-gradient(180deg, #1a1512 0%, #2a211c 100%);
+}
+
+html.drive-mpower .np-mp {
+  display: grid;
+  grid-template-columns: minmax(280px, 340px) 1fr minmax(240px, 280px);
+  gap: 0;
+  height: 100%;
+  overflow: hidden;
+  color: #fff;
+}
+
+html.drive-mpower .np-mp__left {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  min-height: 0;
+}
+
+html.drive-mpower .np-mp__cover {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+}
+
+html.drive-mpower .np-mp__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html.drive-mpower .np-mp__artist {
+  margin: 0;
+  font-size: 13px;
+  color: #a0a0a0;
+}
+
+html.drive-mpower .np-mp__album {
+  margin: 0;
+  font-size: 11px;
+  color: #5a5a5a;
+}
+
+html.drive-mpower .np-mp__progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  color: #a0a0a0;
+  font-variant-numeric: tabular-nums;
+
+  .n-slider {
+    flex: 1;
+  }
+}
+
+html.drive-mpower .np-mp__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+
+    &:hover {
+      color: #e8620c;
+      border-color: #e8620c;
+    }
+  }
+
+  .np-mp__play {
+    width: 56px;
+    height: 56px;
+    border: 2px solid #e8620c;
+    background: rgba(232, 98, 12, 0.1);
+    color: #e8620c;
+
+    &:hover {
+      background: rgba(232, 98, 12, 0.2);
+      box-shadow: 0 0 20px rgba(232, 98, 12, 0.4);
+    }
+  }
+
+  .flip {
+    transform: scaleX(-1);
+  }
+}
+
+html.drive-mpower .np-mp__center {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 16px 24px;
+}
+
+html.drive-mpower .np-mp__tabs {
+  display: flex;
+  gap: 20px;
+  padding-bottom: 12px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  button {
+    padding: 0 0 4px;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: #a0a0a0;
+    font-size: 14px;
+    cursor: pointer;
+
+    &.active {
+      color: #fff;
+      border-bottom-color: #e8620c;
+    }
+  }
+}
+
+html.drive-mpower .np-mp__lyrics,
+html.drive-mpower .np-mp__queue {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+html.drive-mpower .np-mp__lyrics .lyric-line {
+  padding: 6px 0;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #a0a0a0;
+  transition: color 200ms ease-out, transform 200ms ease-out;
+
+  &.active {
+    color: #e8620c;
+    font-size: 16px;
+    font-weight: 600;
+    transform: scale(1.02);
+  }
+
+  .line-trans {
+    display: block;
+    font-size: 12px;
+    color: #5a5a5a;
+  }
+}
+
+html.drive-mpower .np-mp__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-left: 3px solid transparent;
+  background: transparent;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  &.active {
+    background: rgba(232, 98, 12, 0.08);
+    border-left-color: #e8620c;
+  }
+
+  .index {
+    width: 20px;
+    text-align: center;
+    font-size: 12px;
+    color: #5a5a5a;
+  }
+
+  &.active .index {
+    color: #e8620c;
+  }
+
+  .info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    b {
+      font-size: 13px;
+      font-weight: 400;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    i {
+      font-style: normal;
+      font-size: 11px;
+      color: #a0a0a0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  &.active .info b {
+    color: #e8620c;
+  }
+
+  .duration {
+    font-size: 11px;
+    color: #5a5a5a;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+html.drive-mpower .np-mp__right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 20px;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+html.drive-mpower .np-mp__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  .np-mp__label {
+    font-size: 12px;
+    color: #a0a0a0;
+    letter-spacing: 1px;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 6px 10px;
+    margin: 0;
+  }
+
+  dt {
+    font-size: 11px;
+    color: #5a5a5a;
+  }
+
+  dd {
+    margin: 0;
+    font-size: 12px;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+html.drive-mpower .np-mp__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  .tool {
+    width: 38px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    background: transparent;
+    color: #a0a0a0;
+    cursor: pointer;
+
+    &:hover,
+    &.active {
+      color: #e8620c;
+      border-color: rgba(232, 98, 12, 0.6);
+    }
+  }
+}
+
+/* ============ Mpower 全局皮肤：橙色强调 + 暖黑底 ============ */
+html.drive-mpower body {
+  --primary: 232, 98, 12 !important;
+  --primary-hex: #e8620c !important;
+  --primary-container: 232, 98, 12 !important;
+  --surface-container: 42, 33, 28 !important;
+  --background: 26, 21, 18 !important;
+  --background-hex: #1a1512 !important;
+  color-scheme: dark;
+}
+
+html.drive-mpower #main {
+  background-color: transparent !important;
+}
+
+html.drive-mpower .mp-full {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  background: transparent;
+  color: #a0a0a0;
+  cursor: pointer;
+
+  &:hover {
+    color: #e8620c;
+    border-color: rgba(232, 98, 12, 0.6);
+  }
+}
+
+/* 页面容器暖黑 */
+html.drive-mpower .n-layout,
+html.drive-mpower .n-layout-scroll-container,
+html.drive-mpower #main-content,
+html.drive-mpower .router-view {
+  background-color: transparent !important;
+}
+
+html.drive-mpower .n-card,
+html.drive-mpower .n-collapse,
+html.drive-mpower .set-item {
+  background-color: rgba(255, 255, 255, 0.03) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* 标签页：暖色文字 + 橙色选中 */
+html.drive-mpower .n-tabs .n-tabs-tab {
+  color: #a0a0a0 !important;
+}
+
+html.drive-mpower .n-tabs .n-tabs-tab.n-tabs-tab--active {
+  color: #e8620c !important;
+}
+
+html.drive-mpower .n-tabs .n-tabs-bar {
+  background-color: #e8620c !important;
+}
+
+/* 分段控件 / 按钮 */
+html.drive-mpower .n-button--primary-type {
+  --n-color: #e8620c !important;
+  --n-color-hover: #f07a26 !important;
+  --n-color-pressed: #cf5509 !important;
+  --n-border: 1px solid #e8620c !important;
+  --n-text-color: #1a1512 !important;
+}
+
+html.drive-mpower .n-button--primary-type.n-button--secondary-type,
+html.drive-mpower .n-button--default-type.n-button--secondary-type {
+  --n-color: rgba(232, 98, 12, 0.12) !important;
+  --n-color-hover: rgba(232, 98, 12, 0.2) !important;
+  --n-text-color: #e8620c !important;
+  --n-text-color-hover: #f07a26 !important;
+  --n-border: 1px solid rgba(232, 98, 12, 0.4) !important;
+}
+
+/* 选中态分段按钮 */
+html.drive-mpower .n-radio-button.n-radio-button--checked .n-radio-button__state-border,
+html.drive-mpower .n-radio-button.n-radio-button--checked {
+  --n-border: 1px solid #e8620c !important;
+  --n-text-color: #e8620c !important;
+  --n-color: rgba(232, 98, 12, 0.16) !important;
+}
+
+/* 进度条已播段 */
+html.drive-mpower .n-slider .n-slider-rail__fill,
+html.drive-mpower .n-slider .n-slider-fill {
+  background-color: #e8620c !important;
+}
+
+html.drive-mpower .n-slider .n-slider-handle {
+  background-color: #e8620c !important;
+  box-shadow: 0 0 0 2px rgba(232, 98, 12, 0.35) !important;
+}
+
+/* 列表行：内灰外暖，选中橙色 */
+html.drive-mpower .song-list .song-item,
+html.drive-mpower .list-item {
+  border-radius: 6px;
+}
+
+html.drive-mpower .song-list .song-item:hover {
+  background-color: rgba(232, 98, 12, 0.08) !important;
+}
+
+html.drive-mpower .song-list .song-item.active {
+  background-color: rgba(232, 98, 12, 0.16) !important;
+  box-shadow: inset 3px 0 0 #e8620c;
+}
+
+html.drive-mpower .song-list .song-item.active .song-name {
+  color: #e8620c !important;
+}
+
+/* ============ Mpower 磁贴（按 NBT 参考重做） ============ */
+html.drive-mpower .mp-tiles {
+  align-items: center;
+  padding: 0 20px 0 110px;
+  gap: 14px;
+  height: 100%;
+}
+
+html.drive-mpower .mp-tile {
+  width: 236px;
+  height: 168px;
+  aspect-ratio: auto;
+  padding: 14px 16px;
+  justify-content: flex-start;
+  gap: 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.045);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+}
+
+html.drive-mpower .mp-tile__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+html.drive-mpower .mp-tile__head .mp-tile__label {
+  font-size: 12px;
+  letter-spacing: 0.4px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+html.drive-mpower .mp-tile.active .mp-tile__head .mp-tile__label {
+  color: #fff;
+}
+
+html.drive-mpower .mp-tile .mp-tile__icon {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+html.drive-mpower .mp-tile.active .mp-tile__icon {
+  color: #e8620c;
+}
+
+html.drive-mpower .mp-tile__preview {
+  flex: 1;
+  justify-content: flex-end;
+  gap: 3px;
+  padding-bottom: 8px;
+}
+
+html.drive-mpower .mp-tile__value {
+  font-size: 15px;
+  color: #fff;
+}
+
+html.drive-mpower .mp-tile__sub {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+html.drive-mpower .mp-tile__highlight {
+  height: 4px;
+  border-radius: 0;
+  background: linear-gradient(90deg, #e8620c 0%, #ff8a3c 55%, rgba(232, 98, 12, 0) 100%);
+}
+
+/* 主菜单底部橙色氛围光 */
+html.drive-mpower .mp-home {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: -10%;
+    right: -10%;
+    bottom: -40%;
+    height: 60%;
+    background: radial-gradient(60% 60% at 50% 100%, rgba(232, 98, 12, 0.18), transparent 70%);
+    pointer-events: none;
+  }
+}
+
+/* 圆形锚点：细环 + 橙色弧段 */
+html.drive-mpower .mp-anchor {
+  left: 22px;
+  width: 68px;
+  height: 68px;
+}
+
+html.drive-mpower .mp-anchor__ring {
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+}
+
+html.drive-mpower .mp-anchor.active .mp-anchor__ring {
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: none;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    border-top-color: #e8620c;
+    border-right-color: rgba(232, 98, 12, 0.35);
+    transform: rotate(-20deg);
+  }
+}
+
+
+// 所有车机模式：详情头不再覆盖列表
+html.perf-drive .list-detail .detail {
+  position: relative !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding-bottom: 8px !important;
+}
+
+html.perf-drive .local,
+html.perf-drive .local .router-view {
+  overflow-y: auto !important;
+}
+
+html.perf-drive .local .n-layout-scroll-container {
+  overflow-y: auto !important;
+}
+
+// 车机模式主内容区允许滚动（本地音乐等长列表）
+html.perf-drive #main-content {
+  overflow-y: auto !important;
+  height: 100%;
+}
+
+/* ============ Mpower 主菜单（仿图一 NBT 磁贴） ============ */
+html.drive-mpower .mp-tile {
+  width: 238px;
+  height: 196px;
+  padding: 0;
+  gap: 0;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background-color: rgba(12, 11, 10, 0.55);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+html.drive-mpower .mp-tile__head {
+  height: 30px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+html.drive-mpower .mp-tile__head .mp-tile__label {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.78);
+  letter-spacing: 0.3px;
+}
+
+html.drive-mpower .mp-tile .mp-tile__icon {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+html.drive-mpower .mp-tile__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 10px;
+  min-height: 0;
+}
+
+html.drive-mpower .mp-tile__value {
+  font-size: 16px;
+  color: #fff;
+}
+
+html.drive-mpower .mp-tile__sub {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+html.drive-mpower .mp-tile__highlight {
+  top: 30px;
+  bottom: auto;
+  height: 3px;
+  background: linear-gradient(90deg, #e8620c 0%, #ff7a2a 40%, rgba(232, 98, 12, 0) 100%);
+}
+
+html.drive-mpower .mp-tile.active {
+  transform: scale(1.02);
+  box-shadow: 0 0 0 1px rgba(232, 98, 12, 0.4), 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+html.drive-mpower .mp-tile.active .mp-tile__head {
+  background-color: rgba(232, 98, 12, 0.08);
+}
+
+html.drive-mpower .mp-tile.active .mp-tile__icon {
+  color: #e8620c;
+}
+
+html.drive-mpower .mp-tile__cover {
+  width: 54px;
+  height: 54px;
+  border-radius: 2px;
+  object-fit: cover;
+}
+
+html.drive-mpower .mp-tile__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  b {
+    font-size: 13px;
+    font-weight: 400;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  span {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.5);
+  }
+}
+
+html.drive-mpower .mp-tile__line {
+  display: block;
+  height: 2px;
+  margin-top: 2px;
+  background-color: rgba(255, 255, 255, 0.15);
+
+  em {
+    display: block;
+    height: 100%;
+    background-color: #e8620c;
+  }
+}
+
+html.drive-mpower .mp-tile__mosaic {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3px;
+  width: 64px;
+  height: 64px;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+/* ============ Mpower 播放页（仿图二） ============ */
+html.drive-mpower .np-mp2 {
+  position: relative;
+  display: grid;
+  grid-template-columns: 300px 1fr 360px;
+  grid-template-rows: 1fr auto;
+  height: 100%;
+  overflow: hidden;
+  color: #fff;
+}
+
+html.drive-mpower .np-mp2__bg {
+  position: absolute;
+  inset: -8%;
+  background-size: cover;
+  background-position: center;
+  filter: blur(46px) brightness(0.32) saturate(1.1);
+  transform: scale(1.15);
+  z-index: 0;
+}
+
+html.drive-mpower .np-mp2__list,
+html.drive-mpower .np-mp2__cover,
+html.drive-mpower .np-mp2__side,
+html.drive-mpower .np-mp2__bar {
+  position: relative;
+  z-index: 1;
+}
+
+html.drive-mpower .np-mp2__list {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 8px 14px 14px;
+  min-height: 0;
+}
+
+html.drive-mpower .np-mp2__tabs {
+  display: flex;
+  gap: 18px;
+  padding: 4px 6px 12px;
+
+  button {
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 13px;
+    cursor: pointer;
+    padding: 0;
+
+    &.active {
+      color: #fff;
+    }
+  }
+}
+
+html.drive-mpower .np-mp2__scroll {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+html.drive-mpower .np-mp2__row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 5px 6px;
+  border: none;
+  border-radius: 2px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
+  text-align: left;
+  font-size: 13px;
+  cursor: pointer;
+
+  .num {
+    width: 18px;
+    color: rgba(255, 255, 255, 0.45);
+    font-variant-numeric: tabular-nums;
+    flex: none;
+  }
+
+  .name {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+  }
+
+  &.active {
+    color: #1a1512;
+    background: linear-gradient(90deg, #e8620c 0%, #ff8a3c 70%, rgba(255, 138, 60, 0.2) 100%);
+
+    .num {
+      color: rgba(26, 21, 18, 0.7);
+    }
+  }
+}
+
+html.drive-mpower .np-mp2__cover {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 12px;
+
+  img {
+    width: min(44vh, 330px);
+    height: min(44vh, 330px);
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 12px 42px rgba(0, 0, 0, 0.65);
+  }
+}
+
+html.drive-mpower .np-mp2__side {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 26px 24px 12px 0;
+  min-height: 0;
+}
+
+html.drive-mpower .np-mp2__title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html.drive-mpower .np-mp2__artist {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: #e8620c;
+}
+
+html.drive-mpower .np-mp2__lyrics {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+  padding-right: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+
+  .lyric-line {
+    padding: 4px 0;
+    font-size: 13px;
+    line-height: 1.9;
+    color: rgba(255, 255, 255, 0.42);
+    transition: color 0.3s ease-out;
+
+    .line-text {
+      display: block;
+    }
+
+    .line-trans {
+      display: block;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.26);
+    }
+
+    &.active {
+      color: #fff;
+      font-size: 15px;
+
+      .line-trans {
+        color: rgba(255, 255, 255, 0.55);
+      }
+    }
+  }
+}
+
+html.drive-mpower .np-mp2__bar {
+  grid-column: 1 / 4;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 6px 26px 18px;
+}
+
+html.drive-mpower .np-mp2__progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.55);
+  font-variant-numeric: tabular-nums;
+
+  .n-slider {
+    flex: 1;
+  }
+}
+
+html.drive-mpower .np-mp2__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 44px;
+
+  button {
+    display: grid;
+    place-items: center;
+    border: none;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+
+    &:hover,
+    &.active {
+      color: #e8620c;
+    }
+  }
+
+  .flip {
+    transform: scaleX(-1);
+  }
+}
+
+html.drive-mpower .np-mp2__play {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: #fff !important;
+
+  &:hover {
+    background-color: rgba(232, 98, 12, 0.25) !important;
+  }
+}
+
+/* ============ Mpower 调色与比例（偏红橙，仿实车） ============ */
+html.drive-mpower {
+  --mp-accent: #d63a17;
+  --mp-accent-2: #ff6a2a;
+  --mp-accent-glow: rgba(214, 58, 23, 0.45);
+}
+
+html.drive-mpower body {
+  --primary: 214, 58, 23 !important;
+  --primary-hex: #d63a17 !important;
+}
+
+html.drive-mpower .mp-top {
+  justify-content: space-between;
+}
+
+html.drive-mpower .mp-home {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: none;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--mp-accent-2);
+  }
+}
+
+html.drive-mpower .mp-top__right {
+  gap: 14px;
+}
+
+html.drive-mpower .mp-clock {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.5px;
+}
+
+/* 磁贴放大到接近实车比例 */
+html.drive-mpower .mp-tile {
+  width: 330px;
+  height: 250px;
+}
+
+html.drive-mpower .mp-tile__head {
+  height: 38px;
+  padding: 0 14px;
+}
+
+html.drive-mpower .mp-tile__head .mp-tile__label {
+  font-size: 13px;
+}
+
+html.drive-mpower .mp-tile .mp-tile__icon {
+  width: 18px;
+  height: 18px;
+}
+
+html.drive-mpower .mp-tile__body {
+  padding: 14px;
+  gap: 6px;
+}
+
+html.drive-mpower .mp-tile__value {
+  font-size: 20px;
+}
+
+html.drive-mpower .mp-tile__sub {
+  font-size: 12px;
+}
+
+html.drive-mpower .mp-tile__cover {
+  width: 72px;
+  height: 72px;
+}
+
+html.drive-mpower .mp-tile__mosaic {
+  width: 84px;
+  height: 84px;
+}
+
+html.drive-mpower .mp-tile__highlight {
+  top: 38px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--mp-accent) 0%, var(--mp-accent-2) 55%, rgba(214, 58, 23, 0) 100%);
+}
+
+/* 选中磁贴整块变成红橙 */
+html.drive-mpower .mp-tile.active {
+  background: linear-gradient(135deg, rgba(214, 58, 23, 0.92), rgba(150, 34, 12, 0.92));
+  border-color: rgba(255, 120, 70, 0.8);
+  box-shadow: 0 0 0 1px rgba(255, 120, 70, 0.5), 0 14px 40px rgba(0, 0, 0, 0.65);
+}
+
+html.drive-mpower .mp-tile.active .mp-tile__head {
+  background-color: rgba(0, 0, 0, 0.18);
+  border-bottom-color: rgba(255, 255, 255, 0.35);
+}
+
+html.drive-mpower .mp-tile.active .mp-tile__head .mp-tile__label,
+html.drive-mpower .mp-tile.active .mp-tile__icon,
+html.drive-mpower .mp-tile.active .mp-tile__value,
+html.drive-mpower .mp-tile.active .mp-tile__sub {
+  color: #fff;
+}
+
+html.drive-mpower .mp-tile.active .mp-tile__highlight {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* 左侧圆形控制器放大 */
+html.drive-mpower .mp-anchor {
+  left: 26px;
+  width: 112px;
+  height: 112px;
+}
+
+html.drive-mpower .mp-anchor .svg-icon {
+  width: 42px;
+  height: 42px;
+}
+
+html.drive-mpower .mp-anchor__ring {
+  border: 2px solid rgba(255, 255, 255, 0.28);
+}
+
+html.drive-mpower .mp-anchor.active .mp-anchor__ring {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+html.drive-mpower .mp-anchor.active .mp-anchor__ring::after {
+  inset: -3px;
+  border-width: 4px;
+  border-top-color: var(--mp-accent-2);
+  border-right-color: rgba(255, 106, 42, 0.4);
+}
+
+/* ============ 播放页顶栏 / 收藏 / 退出 ============ */
+html.drive-mpower .np-mp2 {
+  grid-template-rows: 48px 1fr auto;
+}
+
+html.drive-mpower .np-mp2__top {
+  grid-column: 1 / 4;
+  grid-row: 1;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 22px;
+
+  .np-mp2__clock {
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+html.drive-mpower .np-mp2__back {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: none;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--mp-accent-2);
+  }
+}
+
+html.drive-mpower .np-mp2__list {
+  grid-row: 2;
+}
+
+html.drive-mpower .np-mp2__cover {
+  grid-row: 2;
+  position: relative;
+}
+
+html.drive-mpower .np-mp2__side {
+  grid-row: 2;
+}
+
+html.drive-mpower .np-mp2__bar {
+  grid-row: 3;
+  position: relative;
+}
+
+html.drive-mpower .np-mp2__like {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  transform: translateX(-50%);
+  border: none;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+
+  &.liked {
+    color: #d63a17;
+    filter: drop-shadow(0 0 8px rgba(214, 58, 23, 0.6));
+  }
+}
+
+html.drive-mpower .np-mp2__exit {
+  position: absolute;
+  right: 26px;
+  bottom: 10px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 12px;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--mp-accent-2);
+  }
+}
+
+html.drive-mpower .np-mp2__row.active {
+  background: linear-gradient(90deg, var(--mp-accent) 0%, var(--mp-accent-2) 75%, rgba(255, 106, 42, 0.25) 100%);
+}
+
+html.drive-mpower .np-mp2__artist {
+  color: var(--mp-accent-2);
+}
+
+html.drive-mpower .np-mp2__controls button:hover,
+html.drive-mpower .np-mp2__controls button.active {
+  color: var(--mp-accent-2);
+}
+
+html.drive-mpower .np-mp2__play {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* 次级页面选中行：整行填充红橙 */
+html.drive-mpower .n-tabs .n-tabs-tab.n-tabs-tab--active,
+html.drive-mpower .n-button--primary-type {
+  --n-color: #d63a17 !important;
+}
+
+html.drive-mpower .song-list .song-item.active {
+  background: linear-gradient(90deg, rgba(214, 58, 23, 0.9) 0%, rgba(255, 106, 42, 0.75) 70%, rgba(255, 106, 42, 0.15) 100%) !important;
+  box-shadow: none !important;
+
+  .song-name,
+  .song-artist,
+  .song-album {
+    color: #fff !important;
+  }
+}
+
+/* ============ Mpower 主菜单布局（防拉伸，绝对定位居中） ============ */
+html.drive-mpower .mp-home {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+}
+
+html.drive-mpower .mp-tiles {
+  position: absolute !important;
+  left: 150px;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  height: auto !important;
+  max-height: none !important;
+  padding: 0 30px 0 0 !important;
+  gap: 18px;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+html.drive-mpower .mp-tile {
+  flex: 0 0 330px !important;
+  width: 330px !important;
+  height: 250px !important;
+  max-height: 250px !important;
+  align-self: center !important;
+}
+
+html.drive-mpower .mp-tile__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+html.drive-mpower .drive-home.mpower {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+html.drive-mpower .mp-home {
+  width: 100% !important;
+  display: block !important;
+}
+
+/* Mpower 主菜单：3×3 网格，九个磁贴全部可见 */
+html.drive-mpower .mp-tiles {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  grid-auto-rows: minmax(150px, 1fr) !important;
+  align-items: stretch !important;
+  gap: 16px !important;
+  left: 150px !important;
+  right: 26px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: auto !important;
+  max-height: calc(100% - 40px);
+  overflow: visible !important;
+}
+
+html.drive-mpower .mp-tile {
+  flex: none !important;
+  width: auto !important;
+  height: auto !important;
+  max-height: none !important;
+  align-self: stretch !important;
+  min-height: 150px;
+}
+
+/* ============ Mpower 回归横向磁贴 + 红橙调 + 进度环 ============ */
+html.drive-mpower {
+  --mp-accent: #c8201a;
+  --mp-accent-2: #ff7a1a;
+  --mp-accent-glow: rgba(200, 32, 26, 0.45);
+}
+
+html.drive-mpower body {
+  --primary: 200, 32, 26 !important;
+  --primary-hex: #c8201a !important;
+}
+
+html.drive-mpower .mp-tiles {
+  display: flex !important;
+  grid-template-columns: none !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  left: 150px !important;
+  right: 0 !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  gap: 18px !important;
+  padding: 0 26px 0 0 !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  max-height: none !important;
+}
+
+html.drive-mpower .mp-tile {
+  flex: 0 0 330px !important;
+  width: 330px !important;
+  height: 250px !important;
+  min-height: 0 !important;
+  max-height: 250px !important;
+  align-self: center !important;
+}
+
+/* 选中磁贴：红色底 + 橙色高亮条，不是单一橙 */
+html.drive-mpower .mp-tile.active {
+  background:
+    linear-gradient(160deg, rgba(200, 32, 26, 0.95) 0%, rgba(140, 18, 14, 0.95) 100%) !important;
+  border-color: rgba(255, 122, 26, 0.85) !important;
+  box-shadow:
+    0 0 0 1px rgba(255, 122, 26, 0.45),
+    0 14px 40px rgba(0, 0, 0, 0.65) !important;
+}
+
+html.drive-mpower .mp-tile.active .mp-tile__highlight {
+  background: linear-gradient(90deg, #ff7a1a 0%, #ffb066 55%, rgba(255, 122, 26, 0) 100%) !important;
+  height: 4px;
+}
+
+/* 左侧圆形：红圈作为播放进度 */
+html.drive-mpower .mp-anchor__ring::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--mp-accent-2) calc(var(--mp-progress, 0) * 1%),
+    rgba(255, 255, 255, 0.14) 0
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 4px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 4px));
+}
+
+html.drive-mpower .mp-anchor.active .mp-anchor__ring::after {
+  display: none;
+}
+
+/* 迷你播放条音量 */
+html.drive-mpower .mp-mini__volume {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 132px;
+  flex: none;
+}
+
+html.drive-mpower .mp-mini__mute {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border: none;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--mp-accent-2);
+  }
+}
+
+html.drive-mpower .mp-mini__slider {
+  flex: 1;
+
+  :deep(.n-slider-rail) {
+    background-color: rgba(255, 255, 255, 0.16);
+  }
+
+  :deep(.n-slider-fill) {
+    background-color: var(--mp-accent-2);
+  }
+
+  :deep(.n-slider-handle) {
+    background-color: #fff;
+  }
+}
+
+/* 车机子页面不压到左侧圆形与底部播放条 */
+html.drive-mpower #main {
+  left: 150px !important;
+  right: 0 !important;
+  top: 48px !important;
+  bottom: 56px !important;
+}
+
+html.drive-mpower #main-content {
+  padding: 0 16px 14px 0 !important;
+  overflow-y: auto !important;
+}
+
+/* 播放页顶栏房子键 + 三角控制键 */
+html.drive-mpower .np-mp2__home {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: none;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--mp-accent-2);
+  }
+}
+
+html.drive-mpower .np-tri {
+  display: grid;
+  place-items: center;
+  border: none;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--mp-accent-2);
+  }
+}
+
+/* 磁贴行从内容区左侧开始（#main 已内缩 150） */
+html.drive-mpower .mp-tiles {
+  left: 20px !important;
+  right: 20px !important;
+  justify-content: flex-start !important;
+}
+
+
+/* STI 窄屏壁纸宽度与上下栏一致（wrx-shell 宽 = 高度 * 3/4） */
+html.drive-sti.drive-narrow #app-layout::before {
+  width: min(calc((100dvh - 16px) * 0.75), 100vw) !important;
+}
+
+/* 窄屏全屏壁纸：覆盖整个窄屏列（含上下栏） */
+html.drive-sti.drive-narrow #app-layout::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(calc((100dvh - 16px) * 0.75), 100vw);
+  z-index: 0;
+  pointer-events: none;
+  background-image: var(--remix-drive-narrowfull-bg, none);
+  background-size: var(--remix-drive-narrowfull-size, cover);
+  background-repeat: var(--remix-drive-narrowfull-repeat, no-repeat);
+  background-position: center;
+}
+
+/* 宽屏模式使用宽屏壁纸铺满 */
+html.drive-sti.drive-wide body,
+html.drive-sti.drive-wide #app-layout {
+  background-image: var(--remix-drive-wide-bg, none), var(--remix-stars) !important;
+}
+
+
+/* BankGothic：STI 时间 / AM PM / 温度 / 数值 */
+html.drive-sti .wrx-status .out-temp .label,
+html.drive-sti .wrx-status .out-temp .value,
+html.drive-sti .wrx-status .clock,
+html.drive-sti .wrx-status .meridiem,
+html.drive-sti .wrx-stats .stat-value,
+html.drive-sti .wrx-stats .stat-label,
+html.drive-sti .wrx-climate .temp-value,
+html.drive-sti .wrx-climate .temp-label,
+html.drive-sti .wrx-bottom .vol-num,
+html.drive-sti .wrx-bottom .vol-tag,
+html.drive-sti .wrx-bottom .metal-key {
+  font-family: "BankGothic", "Noto Sans CJK SC", sans-serif !important;
+  letter-spacing: 0.5px;
+}
+
+/* STI 底栏保持透明，只加深按键 */
+html.drive-sti .wrx-bottom {
+  background-image: none !important;
+}
+
+/* STI 玻璃与圆形按钮：黑色更透（保留高光/亮边） */
+.drive-home.sti .tile {
+  background-color: rgba(3, 4, 6, 0.32) !important;
+}
+
+html.drive-sti .wrx-bottom .round {
+  background-color: rgba(10, 12, 16, 0.26) !important;
+}
+
+html.drive-sti .metal-key {
+  background-image: linear-gradient(180deg, #2a2e33 0%, #1e2125 46%, #121417 100%) !important;
+  border-color: #24282d !important;
+}
+
+/* Mpower 迷你播放条：封面+信息区域可点击进入详情 */
+html.drive-mpower .mp-mini__open {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+
+  &:hover .mp-mini__title {
+    color: #ff7a1a;
+  }
+}
+
+
+/* STI 顶栏：非透明纯黑 */
+html.drive-sti .wrx-status {
+  background-color: #000000 !important;
+  background-image: none !important;
+  border-bottom: none !important;
+}

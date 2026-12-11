@@ -1,0 +1,26 @@
+Splayer Remix
+=============
+
+本项目是 SPlayer 的修改版（fork）。
+
+原始项目：SPlayer
+原作者：imsyy
+原始仓库：https://github.com/SPlayer-Dev/SPlayer
+原始许可证：AGPL-3.0
+Copyright © 2023 imsyy
+
+修改版：Splayer Remix
+维护者：TRA
+仓库：https://github.com/TRA/Splayer-Remix
+Copyright © 2026 TRA
+
+按 AGPL-3.0 协议要求，本修改版的完整源代码随二进制一同提供，
+并保留原作者的版权声明。任何分发本软件的渠道都必须同样提供源代码。
+
+修改内容概览：
+- 品牌化：包名、应用标识、窗口标题、关于页、用户协议
+- 本地曲库扫描改为纯 JS 实现，原生模块不可用时自动回退
+- Wayland 桌面歌词窗口显示与置顶修复
+- 可执行文件名 / 桌面项 / 图标名 / StartupWMClass 统一，修复图标匹配
+- 内置纯 JS MPRIS 媒体控制服务
+- 新增性能选项与低占用模式

@@ -1,0 +1,34 @@
+app-id: io.github.tra.splayer_remix
+runtime: org.freedesktop.Platform
+runtime-version: "24.08"
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: "24.08"
+command: splayer-remix
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=pulseaudio
+  - --device=dri
+  - --share=network
+  - --filesystem=xdg-music:ro
+  - --filesystem=xdg-download
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.mpris.MediaPlayer2.*
+  - --own-name=org.mpris.MediaPlayer2.splayer_remix
+
+modules:
+  - name: splayer-remix
+    buildsystem: simple
+    build-commands:
+      # 应用主体（由 packaging/flatpak/build.sh 从 dist/linux-unpacked 拷贝而来）
+      - mkdir -p /app/splayer-remix
+      - cp -r splayer-remix/* /app/splayer-remix/
+      - install -Dm755 splayer-remix.sh /app/bin/splayer-remix
+      - install -Dm644 io.github.tra.splayer_remix.desktop /app/share/applications/io.github.tra.splayer_remix.desktop
+      - install -Dm644 icon.png /app/share/icons/hicolor/512x512/apps/io.github.tra.splayer_remix.png
+    sources:
+      - type: dir
+        path: src

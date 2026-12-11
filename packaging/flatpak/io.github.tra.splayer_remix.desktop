@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Splayer Remix
+Exec=splayer-remix %U
+Terminal=false
+Type=Application
+Icon=io.github.tra.splayer_remix
+StartupWMClass=splayer-remix
+MimeType=x-scheme-handler/orpheus;
+Comment=Splayer Remix — SPlayer 的社区修改版
+Categories=Audio;Music;AudioVideo;

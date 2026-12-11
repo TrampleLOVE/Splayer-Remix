@@ -1,0 +1,335 @@
+// 性能相关的全局样式，由 utils/performance.ts 在根元素上切换 class
+// perf-no-anim / perf-no-effects 是独立的性能开关
+// perf-lite 是低占用模式：2010 年代经典播放器的灰阶拟物界面
+
+// 关闭动画
+html.perf-no-anim *,
+html.perf-no-anim *::before,
+html.perf-no-anim *::after {
+  animation-duration: 0.001ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  transition-delay: 0s !important;
+}
+
+// 关闭模糊效果（backdrop-filter 在集成显卡上开销很大）
+html.perf-no-effects *,
+html.perf-no-effects *::before,
+html.perf-no-effects *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+// ============ 低占用模式：2010 年代经典播放器风格 ============
+
+// 配色变量：默认浅灰拟物，深色主题下切换为深灰
+html.perf-lite {
+  --cl-bg: #ececec;
+  --cl-panel: #e4e4e4;
+  --cl-panel-2: #f2f2f2;
+  --cl-border: #a9a9a9;
+  --cl-border-soft: #c6c6c6;
+  --cl-text: #232323;
+  --cl-text-dim: #5a5a5a;
+  --cl-btn-top: #fdfdfd;
+  --cl-btn-bottom: #e3e3e3;
+  --cl-hover: #dbe9f7;
+  --cl-accent: #1f9d6b;
+  --cl-accent-soft: #d9f2e6;
+}
+
+html.perf-lite-dark {
+  --cl-bg: #2a2a2a;
+  --cl-panel: #333333;
+  --cl-panel-2: #3a3a3a;
+  --cl-border: #565656;
+  --cl-border-soft: #474747;
+  --cl-text: #e2e2e2;
+  --cl-text-dim: #a8a8a8;
+  --cl-btn-top: #474747;
+  --cl-btn-bottom: #333333;
+  --cl-hover: #3b4a58;
+  --cl-accent: #54f5b6;
+  --cl-accent-soft: #29473b;
+}
+
+// 基础排版：小字号、系统字体
+html.perf-lite body {
+  font-size: 12px;
+  font-family: "Noto Sans", "DejaVu Sans", "Segoe UI", system-ui, sans-serif;
+  background-image: none !important;
+  background-color: var(--cl-bg) !important;
+  color: var(--cl-text) !important;
+}
+
+html.perf-lite #app-layout,
+html.perf-lite .n-layout,
+html.perf-lite .n-layout-scroll-container {
+  background-color: var(--cl-bg) !important;
+  color: var(--cl-text) !important;
+}
+
+html.perf-lite .n-text,
+html.perf-lite .n-h1,
+html.perf-lite .n-h2,
+html.perf-lite .n-h3,
+html.perf-lite .n-p {
+  color: var(--cl-text);
+}
+
+// 去掉装饰性大背景
+html.perf-lite .background-container,
+html.perf-lite .background,
+html.perf-lite .bg-img,
+html.perf-lite canvas {
+  display: none !important;
+}
+
+html.perf-lite [class*="bg-"],
+html.perf-lite [class*="background-"],
+html.perf-lite [class*="blur"] {
+  background-image: none !important;
+  filter: none !important;
+}
+
+// 侧边栏：灰色面板 + 右侧 1px 描边
+html.perf-lite .sider-all {
+  background-color: var(--cl-panel) !important;
+  border-right: 1px solid var(--cl-border);
+}
+
+html.perf-lite .sider-all .logo {
+  height: 54px;
+  border-bottom: 1px solid var(--cl-border);
+  background-image: linear-gradient(var(--cl-panel-2), var(--cl-panel));
+}
+
+// 顶栏：银色渐变，底部 1px 深线（经典标题栏）
+html.perf-lite .n-layout-header,
+html.perf-lite .nav {
+  background-image: linear-gradient(var(--cl-panel-2), var(--cl-panel)) !important;
+  border-bottom: 1px solid var(--cl-border);
+  box-shadow: none !important;
+}
+
+// 播放条：底部控制区，上边 1px 深线，小封面
+html.perf-lite .play-data {
+  background-image: linear-gradient(var(--cl-panel-2), var(--cl-panel)) !important;
+  border-top: 1px solid var(--cl-border);
+  color: var(--cl-text);
+
+  .cover {
+    border: 1px solid var(--cl-border) !important;
+    border-radius: 2px !important;
+    overflow: hidden;
+
+    img {
+      object-fit: cover;
+    }
+  }
+}
+
+// 全屏播放器保持深色表面（与正常模式一致），只去掉封面流光
+html.perf-lite .full-player {
+  background-image: none !important;
+}
+
+// 按钮：2010 年代的凸起拟物按钮
+html.perf-lite .n-button {
+  border: 1px solid var(--cl-border) !important;
+  border-radius: 2px !important;
+  background-image: linear-gradient(var(--cl-btn-top), var(--cl-btn-bottom)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 1px 0 rgba(0, 0, 0, 0.08) !important;
+  color: var(--cl-text) !important;
+
+  &:hover {
+    background-image: linear-gradient(var(--cl-hover), var(--cl-btn-bottom)) !important;
+  }
+
+  &:active {
+    background-image: linear-gradient(var(--cl-btn-bottom), var(--cl-btn-top)) !important;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.18) !important;
+  }
+}
+
+html.perf-lite .n-button--primary-type {
+  border-color: var(--cl-accent) !important;
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--cl-accent) 82%, #ffffff),
+    var(--cl-accent)
+  ) !important;
+  color: #ffffff !important;
+}
+
+// 卡片、弹窗、输入框：直角、1px 描边、浅色渐变
+html.perf-lite .n-card,
+html.perf-lite .n-modal,
+html.perf-lite .setting-type .set-item {
+  border: 1px solid var(--cl-border-soft) !important;
+  border-radius: 2px !important;
+  background-image: linear-gradient(var(--cl-panel-2), var(--cl-panel)) !important;
+  box-shadow: none !important;
+}
+
+html.perf-lite .n-input,
+html.perf-lite .n-base-selection {
+  border-radius: 2px !important;
+  border: 1px solid var(--cl-border-soft) !important;
+  background-color: var(--cl-panel-2) !important;
+  box-shadow: none !important;
+}
+
+// 列表：2010 年代经典的隔行底色 + 细分割线
+html.perf-lite .n-data-table-tr:nth-child(even),
+html.perf-lite .song-item:nth-child(even),
+html.perf-lite .n-list-item:nth-child(even) {
+  background-color: var(--cl-panel) !important;
+}
+
+html.perf-lite .n-data-table-tr,
+html.perf-lite .song-item,
+html.perf-lite .n-list-item {
+  border-bottom: 1px solid var(--cl-border-soft) !important;
+}
+
+// 选中行使用薄荷绿淡底，保证在浅色/深色下都能看清
+html.perf-lite .n-data-table-tr.n-data-table-tr--checked,
+html.perf-lite .song-item.active {
+  background-color: var(--cl-accent-soft) !important;
+}
+
+// 经典滚动条
+html.perf-lite ::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+html.perf-lite ::-webkit-scrollbar-track {
+  background: var(--cl-panel-2);
+  border: 1px solid var(--cl-border-soft);
+}
+
+html.perf-lite ::-webkit-scrollbar-thumb {
+  background-image: linear-gradient(var(--cl-btn-top), var(--cl-btn-bottom));
+  border: 1px solid var(--cl-border);
+  border-radius: 0;
+}
+
+// 侧栏菜单：2010 年代那种"选中项浅底 + 左侧色条"的样式
+html.perf-lite .n-menu-item-content {
+  border-radius: 0 !important;
+  border-bottom: 1px solid transparent;
+}
+
+html.perf-lite .n-menu-item-content--selected {
+  background-image: linear-gradient(
+    var(--cl-accent-soft),
+    color-mix(in srgb, var(--cl-accent-soft) 70%, var(--cl-panel))
+  ) !important;
+  border-left: 3px solid var(--cl-accent) !important;
+}
+
+// 工具提示与弹出层：细边、直角
+html.perf-lite .n-tooltip,
+html.perf-lite .n-popover {
+  border: 1px solid var(--cl-border) !important;
+  border-radius: 2px !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25) !important;
+}
+
+// 仿老式窗口：内容区加一圈内描边，分组标题做成对话框式标题条
+html.perf-lite #app-layout {
+  border: 1px solid var(--cl-border);
+}
+
+html.perf-lite .n-h3 {
+  padding: 3px 8px !important;
+  border: 1px solid var(--cl-border-soft) !important;
+  background-image: linear-gradient(var(--cl-panel-2), var(--cl-panel)) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+// 侧栏菜单项：经典列表式的悬停与描边
+html.perf-lite .n-menu-item-content {
+  border-bottom: 1px solid var(--cl-border-soft) !important;
+}
+
+html.perf-lite .n-menu-item-content:hover {
+  background-image: linear-gradient(var(--cl-hover), var(--cl-panel-2)) !important;
+}
+
+// 圆形播放按钮也做成凸起质感
+html.perf-lite .n-button.n-button--circle-type {
+  border-radius: 50% !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 1px 2px rgba(0, 0, 0, 0.18) !important;
+}
+
+// 低占用模式：把现代风格的开关、滑块、勾选框换成 2010 年代的样子
+html.perf-lite .n-switch {
+  .n-switch__rail {
+    border: 1px solid var(--cl-border) !important;
+    border-radius: 2px !important;
+    background-image: linear-gradient(var(--cl-btn-bottom), var(--cl-btn-top)) !important;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18) !important;
+  }
+
+  .n-switch__button {
+    border: 1px solid var(--cl-border) !important;
+    border-radius: 1px !important;
+    background-image: linear-gradient(var(--cl-btn-top), var(--cl-btn-bottom)) !important;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.2) !important;
+  }
+}
+
+html.perf-lite .n-switch.n-switch--active .n-switch__rail {
+  background-image: linear-gradient(var(--cl-accent), color-mix(in srgb, var(--cl-accent) 70%, #000)) !important;
+}
+
+html.perf-lite .n-checkbox .n-checkbox-box {
+  border: 1px solid var(--cl-border) !important;
+  border-radius: 1px !important;
+  background-image: linear-gradient(var(--cl-panel-2), var(--cl-panel)) !important;
+}
+
+html.perf-lite .n-slider .n-slider-rail {
+  border: 1px solid var(--cl-border-soft) !important;
+  border-radius: 0 !important;
+  background-image: linear-gradient(var(--cl-btn-bottom), var(--cl-btn-top)) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2) !important;
+}
+
+html.perf-lite .n-slider .n-slider-handle {
+  border: 1px solid var(--cl-border) !important;
+  border-radius: 50% !important;
+  background-image: linear-gradient(var(--cl-btn-top), var(--cl-btn-bottom)) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25) !important;
+}
+
+html.perf-lite .n-tag {
+  border: 1px solid var(--cl-border-soft) !important;
+  border-radius: 1px !important;
+  background-image: linear-gradient(var(--cl-panel-2), var(--cl-panel)) !important;
+  color: var(--cl-text) !important;
+}
+
+
+// 低占用模式字体
+html.perf-lite body,
+html.perf-lite #app-layout {
+  font-family: var(--remix-lite-font, inherit);
+}
+
+// 低占用模式壁纸预设
+html.perf-lite body,
+html.perf-lite #app-layout {
+  background-image: var(--remix-lite-bg, none) !important;
+  background-size: var(--remix-lite-size, cover) !important;
+  background-repeat: var(--remix-lite-repeat, no-repeat) !important;
+  background-position: center !important;
+}

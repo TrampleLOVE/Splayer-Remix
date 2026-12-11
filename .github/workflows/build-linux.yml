@@ -1,0 +1,123 @@
+name: build-linux
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  packages:
+    name: deb / rpm / AppImage / tar.gz
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: 安装依赖
+        run: pnpm install --frozen-lockfile
+
+      - name: 构建（跳过原生模块，保证老发行版可用）
+        run: pnpm build
+        env:
+          SKIP_NATIVE_BUILD: "true"
+
+      - name: 打包
+        run: pnpm exec electron-builder --linux deb rpm AppImage tar.gz --config electron-builder.config.ts
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: splayer-remix-linux
+          path: |
+            dist/*.deb
+            dist/*.rpm
+            dist/*.AppImage
+            dist/*.tar.gz
+          if-no-files-found: error
+
+  flatpak:
+    name: flatpak
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: 安装依赖
+        run: pnpm install --frozen-lockfile
+
+      - name: 构建
+        run: pnpm build
+        env:
+          SKIP_NATIVE_BUILD: "true"
+
+      - name: 生成未打包目录
+        run: pnpm exec electron-builder --linux dir --config electron-builder.config.ts
+
+      - name: 安装 flatpak 工具
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y flatpak flatpak-builder
+          flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+
+      - name: 构建 Flatpak
+        run: sh packaging/flatpak/build.sh dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: splayer-remix-flatpak
+          path: dist/*.flatpak
+          if-no-files-found: error
+
+  legacy-2004:
+    name: legacy (Ubuntu 20.04 容器，兼容 glibc 2.31)
+    runs-on: ubuntu-22.04
+    container: ubuntu:20.04
+    env:
+      SKIP_NATIVE_BUILD: "true"
+    steps:
+      - name: 安装基础工具
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates curl git xz-utils file build-essential python3
+
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm build
+
+      - run: pnpm exec electron-builder --linux deb AppImage tar.gz --config electron-builder.config.ts
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: splayer-remix-linux-legacy
+          path: |
+            dist/*.deb
+            dist/*.AppImage
+            dist/*.tar.gz
+          if-no-files-found: error
