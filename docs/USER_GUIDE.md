@@ -139,11 +139,10 @@ sudo apt remove splayer-remix         # deb
 sudo dnf remove splayer-remix         # rpm
 flatpak uninstall io.github.tra.splayer_remix   # flatpak
 ```
-配置与缓存位于 `~/.config/splayer-remix`，如需彻底清除可手动删除。
+配置与缓存位于 `~/.config/Splayer Remix`，如需彻底清除可手动删除。
 
-## 八、更多文档
+## 八、更多
 
-- [项目结构](PROJECT_STRUCTURE.md)
-- [版本差异与选择](VARIANTS.md)
-- [构建](BUILD.md) / [发布](RELEASE.md)
-- [项目简介](INTRO.md)
+- [项目简介](INTRO.md)：这个版本改了什么
+- [版本与下载选择](VARIANTS.md)：compat 和 full 怎么选
+- [上游文档](index.md)：接口、Socket、串流等
