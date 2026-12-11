@@ -65,7 +65,7 @@ flatpak install ./splayer-remix-3.1.1-remix.76-full-x86_64.flatpak
 
 在「设置 → 外观 → 车机模式」中开启，并选择风格：
 
-### STI（斯巴鲁 WRX）
+### STI
 
 - 竖屏 3×4 比例，九宫格玻璃图标
 - 顶部：车外温度、时间（AM/PM）、信号
@@ -73,7 +73,7 @@ flatpak install ./splayer-remix-3.1.1-remix.76-full-x86_64.flatpak
 - 底部：播放模式、上一首/下一首、音量 0–100、静音、梯形音量条、气候栏
 - 支持窄屏（竖屏）与宽屏两种比例
 
-### Mpower（宝马 iDrive / NBT）
+### Mpower
 
 - 横向布局，红橙配色（`#C8201A` / `#FF7A1A`）
 - 顶栏：房子键回主菜单、右上角时间、全屏、来源、信号

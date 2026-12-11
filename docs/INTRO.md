@@ -4,11 +4,11 @@
 
 Splayer Remix 是 SPlayer 的社区修改版，遵循 AGPL-3.0 协议，基于上游 3.1.1 版本。
 
-原版是一个完成度很高的本地 + 在线音乐播放器，但它的 Linux 发行包依赖一个需要较新 glibc 的
-原生模块，在 Ubuntu 22.04、Debian 11 这类系统上装完会出现：本地曲库空白、没有系统媒体控制、
-桌面歌词不显示、任务栏图标变成齿轮。Remix 的主要工作就是把这些 Linux 适配问题处理掉，
-同时保持原版的功能与美术风格不变。
-
+原版是一个完成度很高的本地 + 在线音乐播放器，但它的 Linux 发行包依赖一个需要较新 glibc 的原生模块，在 Ubuntu 22.04、Debian 11 这类系统上装完会出现：本地曲库空白、没有系统媒体控制、Wayland下桌面歌词不显示、包名错误导致任务栏图标变成齿轮。Remix 的主要工作就是把这些 Linux 适配问题处理掉，同时保持原版的功能与美术风格不变。
+特点1 更好的兼容性, 可以运行在老内核的Linux发行版上
+特点2 不砍掉Splayer原版的网易云音乐API, Wayland下的桌面歌词适配, 修复 Wayland 下窗口不映射、歌词不滚动, 齿轮图标修复, 适配绝大多数桌面环境
+特点3 通知栏显示歌名 + 歌手 + 封面，带 ⏮ ⏯ ⏭
+特点4 在老机器和低配机器上可以流畅运行
 - 原版作者：imsyy
 - Remix 维护：TRA
 - 与原作者没有隶属关系，本项目独立发布
@@ -102,3 +102,48 @@ flatpak install ./splayer-remix-<版本>-full-x86_64.flatpak
 sudo apt remove splayer-remix
 # 配置文件位于 ~/.config/Splayer Remix，如需彻底清理可手动删除
 ```
+
+## 兼容性
+
+| 组件 | 需要 glibc |
+| --- | --- |
+| Electron 41 本体 | 2.25 |
+| `better-sqlite3`（本地曲库） | 2.34 |
+| `native/tools`、`native/external-media-integration` | 2.34 |
+
+`full` 变体由 `better-sqlite3` 与原生模块决定下限：**Ubuntu 22.04 / Debian 12 及以上**（glibc 2.34）。
+`compat` 变体在 better-sqlite3 加载失败时会自动切换到纯 JS 的 JSON 曲库（`LocalMusicJsonDB`），
+下限回到 Electron 本体（glibc 2.25）。
+在 Ubuntu 20.04 容器里构建可以把下限降到 20.04（glibc 2.31），但 Node.js 20 要求 glibc 2.28，
+所以 18.04 无法作为构建环境，也不在支持范围内。
+
+### 两个构建变体
+
+| 变体 | 原生模块 | 下载 | 媒体控制 |
+| --- | --- | --- | --- |
+| `compat`（默认） | 不含 | 不可用（会明确提示） | 内置纯 JS MPRIS |
+| `full` | 含 | 可用 | 原生 MPRIS（`mpris-server`） |
+
+compat 变体体积更小，除了下载之外功能完整；full 变体保留全部原版能力。
+
+## 构建
+
+需要 Node.js 20+ 与 pnpm 10+。
+
+```bash
+pnpm install
+SKIP_NATIVE_BUILD=true pnpm build
+pnpm exec electron-builder --linux deb rpm AppImage tar.gz --config electron-builder.config.ts
+```
+
+不编译原生模块（`SKIP_NATIVE_BUILD=true`）可以让产物在更老的发行版上运行。
+Flatpak 的构建见 `packaging/flatpak/build.sh`。
+
+## 致谢
+
+- [SPlayer](https://github.com/SPlayer-Dev/SPlayer) —— 原版，作者 imsyy
+- 原版使用到的开源项目（Vue、Naive UI、Electron、music-metadata、better-sqlite3 等）
+
+## 许可
+
+[AGPL-3.0](LICENSE)。修改与分发请同样遵守 AGPL-3.0，并保留原作者版权声明。
