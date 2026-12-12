@@ -4,6 +4,14 @@
 <h2>Splayer Remix</h2>
 <p>SPlayer 的社区修改版，保留原版全部功能，改进 Linux 兼容性</p>
 
+<p>
+  <a href="https://github.com/TrampleLOVE/Splayer-Remix/releases/latest">
+    <img alt="最新版本" src="https://img.shields.io/github/v/release/TrampleLOVE/Splayer-Remix?label=release&style=flat-square">
+  </a>
+  <img alt="协议" src="https://img.shields.io/badge/license-AGPL--3.0-blue?style=flat-square">
+  <img alt="平台" src="https://img.shields.io/badge/platform-Linux-lightgrey?style=flat-square">
+</p>
+
 </div>
 
 ## 这是什么
@@ -43,14 +51,14 @@ WebSocket 控制接口和插件系统都保留着，没有删减。默认外观�
 
 ```bash
 # Debian / Ubuntu
-sudo apt install ./splayer-remix-<版本>-amd64.deb
+sudo apt install ./splayer-remix-3.1.1-remix.76-amd64.deb
 
 # Fedora
-sudo dnf install ./splayer-remix-<版本>-x86_64.rpm
+sudo dnf install ./splayer-remix-3.1.1-remix.76-x86_64.rpm
 
 # AppImage
-chmod +x splayer-remix-<版本>-x86_64.AppImage
-./splayer-remix-<版本>-x86_64.AppImage
+chmod +x splayer-remix-3.1.1-remix.76-x86_64.AppImage
+./splayer-remix-3.1.1-remix.76-x86_64.AppImage
 ```
 
 装好后可以在应用菜单里找到「Splayer Remix」，也可以在终端执行 `splayer-remix`。
